@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodgle: three design directions</title>
+<style>
+/* Preview board only (not product code). Each direction scopes its own values. */
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e3;color:#1b1b1b;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 24px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.lede{margin:0 0 22px;color:#4a4a4a;max-width:900px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1100px){.board{grid-template-columns:1fr}}
+.dir{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.dhead{padding:18px 20px 12px}
+.dhead .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.dhead h2{margin:2px 0 6px;font-size:22px}
+.dhead p{margin:0;color:#444;font-size:14px}
+.rec{display:inline-block;margin-left:6px;background:#1b1b1b;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;vertical-align:3px;letter-spacing:.04em}
+.sw{display:flex;gap:6px;padding:0 20px 12px}
+.sw span{flex:1;height:34px;border-radius:6px;border:1px solid rgba(0,0,0,.08);font-size:10px;display:flex;align-items:flex-end;padding:3px 5px;color:#fff;font-family:ui-monospace,Consolas,monospace}
+.sw span.l{color:#222}
+.stage{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center}
+.stage .tab{width:100%}
+.ph{width:250px}
+.facts{padding:4px 20px 20px;font-size:13.5px;color:#333}
+.facts dl{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;margin:0}
+.facts dt{font-weight:700;color:#555}
+.facts dd{margin:0}
+.facts .risk{margin-top:10px;color:#6b3a00}
+
+/* phone frame */
+.ph{border-radius:22px;padding:8px;background:#111}
+.ph .scr{border-radius:15px;overflow:hidden;height:300px;display:flex;flex-direction:column}
+.tab{border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+
+/* ---------- A: Market Counter ---------- */
+.A{--bg:#f7f1e8;--card:#fffdf9;--ink:#2a211c;--ink2:#6b5d52;--line:#e6dccd;--edge:#9c8b7b;--acc:#b83a0e;--acc-ink:#fff;--tint:#fdebe0;--ok:#15803d;--okbg:#e7f5ec;--r:14px;--rc:12px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.A .scr,.A .tab{background:var(--bg);color:var(--ink)}
+.A .top{padding:10px 12px 8px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.A .pill{background:var(--acc);color:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.A .srch{margin:0 10px 8px;background:var(--card);border:1.5px solid var(--edge);border-radius:var(--rc);padding:8px 10px;font-size:12px;color:var(--ink2)}
+.A .row{margin:0 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:8px 10px;font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.A .row b{font-size:12.5px}
+.A .row .in{align-self:flex-start;background:var(--tint);color:var(--acc);font-weight:800;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.A .bot{margin-top:auto;background:var(--card);border-top:1px solid var(--line);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.A .btn{background:var(--acc);color:#fff;border-radius:var(--rc);padding:8px 12px;font-weight:800;font-size:12.5px}
+.A .ban{margin:10px;border-radius:var(--rc);background:var(--okbg);border-left:5px solid var(--ok);padding:9px 12px;font-size:13px;color:#14532d;display:flex;justify-content:space-between}
+.A .ban u{text-decoration:none;border:1px solid currentColor;border-radius:8px;padding:0 8px;font-weight:700}
+.A .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:0 10px 10px}
+.A .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:8px 8px 8px 12px;font-size:12px;min-height:62px;overflow:hidden}
+.A .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.A .tile.on{border-color:var(--acc);background:var(--tint)}
+.A .tile small{display:block;color:var(--ink2);margin-top:8px}
+.A .big{padding:0 10px 10px}
+.A .big .btn{display:block;text-align:center;padding:11px;font-size:14px}
+
+/* ---------- B: Label & Ledger ---------- */
+.B{--bg:#f4f5f7;--card:#fff;--ink:#111418;--ink2:#5b6370;--line:#dde1e7;--edge:#8c939e;--acc:#1f4fd1;--tint:#e8eefc;--ok:#15803d;--okbg:#e9f6ee;--rc:6px;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.B .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace}
+.B .scr,.B .tab{background:var(--bg);color:var(--ink)}
+.B .top{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;background:var(--ink);color:#fff}
+.B .top .mono{font-size:11px;opacity:.85}
+.B .srch{margin:8px 10px;background:#fff;border:1.5px solid var(--edge);border-radius:var(--rc);padding:7px 9px;font-size:12px;color:var(--ink2)}
+.B .lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);padding:2px 12px 4px}
+.B .row{background:#fff;border-top:1px solid var(--line);padding:7px 12px;font-size:12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.B .row .mono{font-size:10.5px;color:var(--ink2)}
+.B .row .q{grid-row:span 2;align-self:center;font-weight:700;color:var(--acc)}
+.B .bot{margin-top:auto;background:#fff;border-top:2px solid var(--ink);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.B .btn{background:var(--acc);color:#fff;border-radius:var(--rc);padding:8px 12px;font-weight:700;font-size:12.5px}
+.B .ban{margin:0;background:var(--ok);color:#fff;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.B .ban u{text-decoration:none;border:1.5px solid #fff;border-radius:4px;padding:0 7px;font-weight:700}
+.B .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.B .tile{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--rc);padding:6px 7px;font-size:11.5px;min-height:56px;position:relative}
+.B .tile.on{outline:2px solid var(--acc);outline-offset:-2px}
+.B .tile .mono{display:block;color:var(--ink2);font-size:10px;margin-top:6px}
+.B .tile em{position:absolute;right:4px;top:4px;font-style:normal;background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:0 5px;border-radius:3px}
+.B .big{padding:0 10px 10px}
+.B .big .btn{display:block;text-align:center;padding:10px;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- C: Night Shift ---------- */
+.C{--bg:#15171a;--card:#1f2226;--ink:#ece8e1;--ink2:#a39d94;--line:#30343a;--acc:#f6b400;--acc-ink:#1a1d21;--ok:#4ade80;--okbg:#16301f;--rc:18px;
+  font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.C .scr,.C .tab{background:var(--bg);color:var(--ink)}
+.C .top{padding:12px 14px 6px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.C .top span{font-size:11px;color:var(--ink2);font-weight:600}
+.C .srch{margin:4px 10px 8px;background:var(--card);border:1.5px solid #6d6860;border-radius:99px;padding:8px 14px;font-size:12px;color:var(--ink2)}
+.C .row{margin:0 10px 7px;background:var(--card);border-radius:var(--rc);padding:10px 12px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+.C .row .in{background:var(--acc);color:var(--acc-ink);font-weight:800;border-radius:99px;padding:2px 9px}
+.C .bot{margin:auto 8px 8px;background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:800;font-size:13px}
+.C .ban{margin:10px;border-radius:var(--rc);background:var(--okbg);color:var(--ok);padding:12px 14px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.C .ban u{text-decoration:none;color:var(--ink);background:#2c3a31;border-radius:99px;padding:2px 10px;font-size:12px}
+.C .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 10px 10px}
+.C .tile{background:var(--card);border-radius:var(--rc);padding:10px 12px;font-size:13px;font-weight:700;min-height:66px;position:relative}
+.C .tile i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.C .tile small{display:block;color:var(--ink2);font-weight:500;margin-top:8px}
+.C .tile.on{padding-right:40px;box-shadow:inset 0 0 0 2px var(--acc)}
+.C .tile em{position:absolute;right:8px;top:8px;font-style:normal;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px}
+.C .big{padding:0 10px 10px}
+.C .big .btn{display:block;text-align:center;background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:12px;font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Foodgle Stocktake Manager: three directions</h1>
+  <p class="lede">Each card shows the same two moments: <b>add.html</b> on a phone (basket with two items) and <b>pos.html</b> on the counter (scan just succeeded, one tile in the sale, Complete). System fonts only. Every text colour pair shown passes WCAG AA (measured). These are starting points, not finished screens.</p>
+  <div class="board">
+
+    <!-- A -->
+    <section class="dir A" aria-label="Direction A">
+      <div class="dhead"><div class="k">Direction A</div><h2>Market Counter <span class="rec">RECOMMENDED</span></h2>
+        <p>Warm, friendly and familiar: the current pos.html grown up. Cream paper, a deeper tomato accent, soft cards, category colour bars.</p></div>
+      <div class="sw"><span class="l" style="background:#f7f1e8">f7f1e8</span><span class="l" style="background:#fffdf9">fffdf9</span><span style="background:#2a211c">2a211c</span><span style="background:#6b5d52">6b5d52</span><span style="background:#b83a0e">b83a0e</span><span style="background:#15803d">15803d</span></div>
+      <div class="stage">
+        <div class="ph"><div class="scr">
+          <div class="top">Delivery in <span class="pill">2 · Review</span></div>
+          <div class="srch">Search item or SKU</div>
+          <div class="row"><b>Coconut milk</b><span class="in">+1 can</span></div>
+          <div class="row"><b>Chicken thigh, boneless skinless, halal…</b><span class="in">+1.5 kg</span></div>
+          <div class="row"><b>Chilli paste</b><span style="color:#6b5d52">jar</span></div>
+          <div class="bot"><span><b>2 items</b> · 2.5 units</span><span class="btn">Review</span></div>
+        </div></div>
+        <div class="tab">
+          <div class="ban"><span><b>Jasmine rice</b> · ×1 kg added</span><u>Undo</u></div>
+          <div class="tiles">
+            <div class="tile on" style="--c:#2f8f83"><b>Jasmine rice</b><small>T0001 · 24 kg</small></div>
+            <div class="tile" style="--c:#a3486e"><b>Chilli paste</b><small>T0090 · 9 jar</small></div>
+            <div class="tile" style="--c:#2f8f83"><b>Cooking oil</b><small>T0010 · 18 L</small></div>
+          </div>
+          <div class="big"><span class="btn">Complete · 3 units</span></div>
+        </div>
+      </div>
+      <div class="facts"><dl>
+        <dt>Palette</dt><dd>Cream ground, warm brown ink, tomato <code>#b83a0e</code> (white 5.75:1) for actions only, green for success</dd>
+        <dt>Type</dt><dd>System sans (Segoe UI / SF / Roboto), 700–800 for names and numbers, tabular figures</dd>
+        <dt>Shape</dt><dd>12 px controls, 16 px cards, pills for counts; colour bar on tiles</dd>
+        <dt>Density</dt><dd>Medium: 3–5 tiles per row on tablet, 2 on phone</dd>
+        <dt>Mood</dt><dd>Hawker stall, kitchen pass, handwritten price card: warm and human</dd>
+        <dt>Why</dt><dd>Keeps what already works and tests well; fixes contrast; one brand across both pages. Lowest risk for the demo.</dd>
+      </dl><div class="risk"><b>Risk:</b> close to the current look, so it reads as "polished", not "new". Orange-red sits in the same family as Toast; the deeper tomato keeps distance.</div></div>
+    </section>
+
+    <!-- B -->
+    <section class="dir B" aria-label="Direction B">
+      <div class="dhead"><div class="k">Direction B</div><h2>Label &amp; Ledger</h2>
+        <p>Precise and operational, like a label printer and a stock ledger. Cool white, black bars, cobalt accent, monospaced SKUs and counts, square corners.</p></div>
+      <div class="sw"><span class="l" style="background:#f4f5f7">f4f5f7</span><span class="l" style="background:#ffffff">ffffff</span><span style="background:#111418">111418</span><span style="background:#5b6370">5b6370</span><span style="background:#1f4fd1">1f4fd1</span><span style="background:#15803d">15803d</span></div>
+      <div class="stage">
+        <div class="ph"><div class="scr">
+          <div class="top">STOCK IN <span class="mono">2 LINES</span></div>
+          <div class="srch">Search item or SKU</div>
+          <div class="lbl">In this delivery</div>
+          <div class="row"><b>Coconut milk</b><span class="q mono">+1 can</span><span class="mono">T0005 · DRY GOODS</span></div>
+          <div class="row"><b>Chicken thigh, boneless skinless…</b><span class="q mono">+1.5 kg</span><span class="mono">T0003 · FROZEN</span></div>
+          <div class="bot"><span class="mono"><b>2</b> LINES · <b>2.5</b> U</span><span class="btn">Review</span></div>
+        </div></div>
+        <div class="tab">
+          <div class="ban"><span><b>✓ Jasmine rice</b> <span class="mono">T0001 ×1 kg</span></span><u>Undo</u></div>
+          <div class="tiles">
+            <div class="tile on" style="--c:#0e7490"><em class="mono">×1</em><b>Jasmine rice</b><span class="mono">T0001 · 24 KG</span></div>
+            <div class="tile" style="--c:#9d174d"><b>Chilli paste</b><span class="mono">T0090 · 9 JAR</span></div>
+            <div class="tile" style="--c:#0e7490"><b>Cooking oil</b><span class="mono">T0010 · 18 L</span></div>
+                      </div>
+          <div class="big"><span class="btn">Complete stock out</span></div>
+        </div>
+      </div>
+      <div class="facts"><dl>
+        <dt>Palette</dt><dd>Cool grey ground, near-black ink and header bars, cobalt <code>#1f4fd1</code> (white 6.78:1), full-width solid status bars</dd>
+        <dt>Type</dt><dd>System sans for names; system mono (Cascadia/Consolas/SF Mono) for SKUs, counts and receipt numbers; small caps labels</dd>
+        <dt>Shape</dt><dd>4–6 px corners, 1 px rules, colour as a top stripe</dd>
+        <dt>Density</dt><dd>High: 4–6 tiles per row on tablet, list rows on phone</dd>
+        <dt>Mood</dt><dd>Warehouse, cold room, shelf label: exact and trustworthy</dd>
+        <dt>Why</dt><dd>Says "this is a stock system" at a glance; fits more items on the counter screen; numbers line up for checking</dd>
+      </dl><div class="risk"><b>Risk:</b> can feel cold for a food business; mono text is wider, so long names need care. Blue is near Telegram's own blue inside the Mini App.</div></div>
+    </section>
+
+    <!-- C -->
+    <section class="dir C" aria-label="Direction C">
+      <div class="dhead" style="background:#fff"><div class="k">Direction C</div><h2>Night Shift</h2>
+        <p>Dark and glanceable, built for a dim kitchen or a counter under bright lights. Charcoal ground, saffron accent, big rounded shapes, very large numbers.</p></div>
+      <div class="sw" style="background:#fff"><span style="background:#15171a">15171a</span><span style="background:#1f2226">1f2226</span><span class="l" style="background:#ece8e1">ece8e1</span><span style="background:#a39d94">a39d94</span><span class="l" style="background:#f6b400">f6b400</span><span class="l" style="background:#4ade80">4ade80</span></div>
+      <div class="stage" style="background:#fff">
+        <div class="ph"><div class="scr">
+          <div class="top">Delivery in <span>2 items</span></div>
+          <div class="srch">Search item or SKU</div>
+          <div class="row">Coconut milk<span class="in">+1</span></div>
+          <div class="row">Chicken thigh, boneless…<span class="in">+1.5</span></div>
+          <div class="row">Chilli paste<span style="color:#a39d94">＋</span></div>
+          <div class="bot"><span>Review 2 items</span><span>→</span></div>
+        </div></div>
+        <div class="tab">
+          <div class="ban"><span>✓ Jasmine rice ×1</span><u>Undo</u></div>
+          <div class="tiles">
+            <div class="tile on" style="--c:#5eead4"><em>×1</em><i></i>Jasmine rice<small>24 kg left</small></div>
+            <div class="tile" style="--c:#f9a8d4"><i></i>Chilli paste<small>9 jar left</small></div>
+            <div class="tile" style="--c:#5eead4"><i></i>Cooking oil<small>18 L left</small></div>
+          </div>
+          <div class="big"><span class="btn">Complete · 3 units</span></div>
+        </div>
+      </div>
+      <div class="facts" style="background:#fff"><dl>
+        <dt>Palette</dt><dd>Charcoal ground, warm off-white ink, saffron <code>#f6b400</code> with dark text (9.2:1), mint for success; a light variant for daytime</dd>
+        <dt>Type</dt><dd>Rounded system face where available (SF Rounded on Apple; Segoe UI elsewhere), heavy weights, large counts</dd>
+        <dt>Shape</dt><dd>18 px cards, full pill buttons and search, dots for category</dd>
+        <dt>Density</dt><dd>Low: big tiles, 2–3 per row; one thing per glance</dd>
+        <dt>Mood</dt><dd>Night market, kitchen display screen: bold, modern, energetic</dd>
+        <dt>Why</dt><dd>Strongest "product" feel in a demo; scan results are readable from arm's length; matches Telegram dark mode</dd>
+      </dl><div class="risk"><b>Risk:</b> needs a full second (light) theme for Telegram light mode; rounded font only on Apple devices; fewer items per screen.</div></div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

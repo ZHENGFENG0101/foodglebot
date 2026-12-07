@@ -1,0 +1,370 @@
+{
+  "$description": "Foodgle component tokens (DTCG 2025.10). They reference the OpenDesigner base tokens in opendesigner/tokens/ by path, e.g. {color.surface.raised}. design/sync-tokens.py turns them into --fg-* CSS variables.",
+  "fg": {
+    "page": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.base}",
+        "$description": "Page ground (cream)."
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": "{layout.container-max}"
+      }
+    },
+    "card": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.subtle}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.container}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.raised}"
+      }
+    },
+    "button": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{space.48}",
+        "$description": "Every button; never below size.target.touch (44)."
+      },
+      "height-lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "The one primary action of a view (Complete sale, Save)."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}"
+      },
+      "primary-bg": {
+        "$type": "color",
+        "$value": "{color.bg.action-primary}"
+      },
+      "primary-bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.action-primary-hover}"
+      },
+      "primary-bg-pressed": {
+        "$type": "color",
+        "$value": "{color.bg.action-primary-pressed}"
+      },
+      "primary-fg": {
+        "$type": "color",
+        "$value": "{color.text.on-action}"
+      },
+      "secondary-bg": {
+        "$type": "color",
+        "$value": "{color.surface.raised}"
+      },
+      "secondary-bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.neutral-subtle}"
+      },
+      "secondary-bg-pressed": {
+        "$type": "color",
+        "$value": "{color.bg.neutral-subtle-pressed}"
+      },
+      "secondary-border": {
+        "$type": "color",
+        "$value": "{color.border.strong}"
+      },
+      "secondary-fg": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}"
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "{color.text.disabled}"
+      }
+    },
+    "scan": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.field}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.input}"
+      },
+      "border-focus": {
+        "$type": "color",
+        "$value": "{color.border.focus}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font.size.20}"
+      }
+    },
+    "banner": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control}"
+      },
+      "edge": {
+        "$type": "dimension",
+        "$value": "{border.width.emphasis}",
+        "$description": "Left edge that carries the state colour; the icon and words carry the meaning."
+      },
+      "idle-bg": {
+        "$type": "color",
+        "$value": "{color.surface.sunken}"
+      },
+      "idle-fg": {
+        "$type": "color",
+        "$value": "{color.text.secondary}"
+      },
+      "success-bg": {
+        "$type": "color",
+        "$value": "{color.bg.success-subtle}"
+      },
+      "success-fg": {
+        "$type": "color",
+        "$value": "{color.text.success}"
+      },
+      "success-edge": {
+        "$type": "color",
+        "$value": "{color.border.success}"
+      },
+      "warning-bg": {
+        "$type": "color",
+        "$value": "{color.bg.warning-subtle}"
+      },
+      "warning-fg": {
+        "$type": "color",
+        "$value": "{color.text.warning}"
+      },
+      "warning-edge": {
+        "$type": "color",
+        "$value": "{color.border.warning}"
+      },
+      "error-bg": {
+        "$type": "color",
+        "$value": "{color.bg.danger-subtle}"
+      },
+      "error-fg": {
+        "$type": "color",
+        "$value": "{color.text.danger}"
+      },
+      "error-edge": {
+        "$type": "color",
+        "$value": "{color.border.danger}"
+      }
+    },
+    "tile": {
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{space.96}"
+      },
+      "min-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "stripe": {
+        "$type": "dimension",
+        "$value": "{border.width.emphasis}"
+      },
+      "selected-bg": {
+        "$type": "color",
+        "$value": "{color.bg.accent-subtle}"
+      },
+      "selected-border": {
+        "$type": "color",
+        "$value": "{color.border.accent}"
+      },
+      "badge-bg": {
+        "$type": "color",
+        "$value": "{color.bg.action-primary}"
+      },
+      "badge-fg": {
+        "$type": "color",
+        "$value": "{color.text.on-action}"
+      },
+      "press-scale": {
+        "$type": "number",
+        "$value": "{motion.scale.press}"
+      }
+    },
+    "chip": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.target.touch}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.raised}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      },
+      "on-bg": {
+        "$type": "color",
+        "$value": "{color.bg.inverse}"
+      },
+      "on-fg": {
+        "$type": "color",
+        "$value": "{color.text.inverse}"
+      },
+      "dot": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      }
+    },
+    "stepper": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.target.touch}"
+      },
+      "size-lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "Stepper in the item sheet (one item, big thumb target)."
+      },
+      "field-width": {
+        "$type": "dimension",
+        "$value": "{space.64}"
+      }
+    },
+    "sheet": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.overlay}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.overlay}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.overlay}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.overlay.scrim}"
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      }
+    },
+    "toast": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.inverse}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.text.inverse}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.floating}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{component.toast.duration}"
+      }
+    },
+    "done": {
+      "icon": {
+        "$type": "dimension",
+        "$value": "{space.96}"
+      },
+      "icon-bg": {
+        "$type": "color",
+        "$value": "{color.bg.success-bold}"
+      },
+      "icon-fg": {
+        "$type": "color",
+        "$value": "{color.text.on-success}"
+      }
+    },
+    "bar": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
+        "$description": "Bottom bar on phones (summary + primary action)."
+      }
+    },
+    "cat": {
+      "$description": "Category stripe and dot colours, picked by a hash of the category name. Decorative: the category name is always written too.",
+      "1": {
+        "$type": "color",
+        "$value": "#2f8f83"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#a3486e"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#4f6fbf"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#946c00"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#5f7f1f"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#7a5cc2"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#5b6b7a"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#8c5a3c"
+      }
+    }
+  }
+}
